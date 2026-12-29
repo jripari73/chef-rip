@@ -19,8 +19,11 @@ Routes are defined in [`src/router.tsx`](src/router.tsx) using TanStack Router. 
 
 ## Customize
 
-- Add your photos under `public/`, then update `featuredImage` and the dish entries in [`src/data/portfolio.ts`](src/data/portfolio.ts). Image paths should start with `/`, for example `/photos/dish.jpg`.
-- Replace the example services in that file and the sample notices and introduction in [`src/App.tsx`](src/App.tsx). Add your actual contact details when ready.
+- Add your photos under `public/`, then update `featuredImage`, its `featuredImageAlt` description, and the dish entries in [`src/data/portfolio.ts`](src/data/portfolio.ts). Image paths should start with `/`, for example `/photos/dish.jpg`. Set `featuredImage` to `undefined` to restore the placeholder.
+- Each portfolio dish has a region/cuisine and food type. The filters are built from the dish entries; extend the `Region` or `FoodType` types in that file when adding new options.
+- Portfolio photos use a circular, feathered style. Dishes without an image use the placeholder in `public/photo-coming-soon.svg`.
+- The ingredients page uses credited stock photos in `public/ingredient-photos/`. If you replace them, update the photo credits in [`src/Ingredients.tsx`](src/Ingredients.tsx).
+- Replace the example services and sample notices in [`src/Home.tsx`](src/Home.tsx) and [`src/Portfolio.tsx`](src/Portfolio.tsx). Add your actual contact details when ready.
 - Do not add testimonials until you have permission to publish real ones.
 
 ## Deploy on Render

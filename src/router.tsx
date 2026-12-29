@@ -1,10 +1,13 @@
-import { createRootRoute, createRoute, createRouter, Link, Outlet } from '@tanstack/react-router'
-import App from './App'
+import { createRootRoute, createRoute, createRouter, Link } from '@tanstack/react-router'
+import { Home } from './Home'
+import { Ingredients } from './Ingredients'
+import { Portfolio } from './Portfolio'
+import { SiteLayout } from './components/SiteLayout'
 
 const rootRoute = createRootRoute({
-  component: Outlet,
+  component: SiteLayout,
   notFoundComponent: () => (
-    <main className="section-wrap">
+    <main id="main" className="section-wrap">
       <h1>Page not found</h1>
       <p>Sorry, this page does not exist.</p>
       <Link to="/">Back to home</Link>
@@ -15,11 +18,23 @@ const rootRoute = createRootRoute({
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: App,
+  component: Home,
+})
+
+const ingredientsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ingredients',
+  component: Ingredients,
+})
+
+const portfolioRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/portfolio',
+  component: Portfolio,
 })
 
 export const router = createRouter({
-  routeTree: rootRoute.addChildren([homeRoute]),
+  routeTree: rootRoute.addChildren([homeRoute, ingredientsRoute, portfolioRoute]),
 })
 
 declare module '@tanstack/react-router' {
