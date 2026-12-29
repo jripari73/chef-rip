@@ -4,16 +4,18 @@ A React, TypeScript, Tailwind CSS, and shadcn/ui portfolio with an Express API f
 
 ## Local development
 
-Use Node.js 22.18 or newer. Install dependencies with `npm install`. Copy `.env.example` to `.env`, then set `DATABASE_URL` to your Neon PostgreSQL connection string. Never commit this file.
+Use Node.js 22.18 or newer and pnpm 12.21.0. Install dependencies with `pnpm install --frozen-lockfile`. Copy `.env.example` to `.env`, then set `DATABASE_URL` to your Neon PostgreSQL connection string. Never commit this file.
 
 Run the SQL in [`db/schema.sql`](db/schema.sql) in the Neon SQL editor once. In separate terminals, run:
 
 ```sh
-npm run dev:server
-npm run dev
+pnpm run dev:server
+pnpm run dev
 ```
 
 Open the address printed by Vite. Its development server proxies `/api` requests to the API on port 3001. Without `DATABASE_URL`, the site still runs, but inquiry submissions return an explicit error. The API also reports failures when the database or table is unavailable.
+
+Routes are defined in [`src/router.tsx`](src/router.tsx) using TanStack Router. Add future pages to its route tree; the server serves the application for browser routes without intercepting API requests or missing assets.
 
 ## Customize
 
@@ -23,9 +25,9 @@ Open the address printed by Vite. Its development server proxies `/api` requests
 
 ## Deploy on Render
 
-Push this project to GitHub and create a Render Blueprint from the repository using [`render.yaml`](render.yaml), or create a Node web service with build command `npm install --no-package-lock && npm run build` and start command `npm start`. Set the Node version to 24.11.1 and configure `DATABASE_URL` as a secret environment variable in Render. Run the schema SQL against the Neon database before accepting submissions.
+Push this project to GitHub and create a Render Blueprint from the repository using [`render.yaml`](render.yaml), or create a Node web service with build command `pnpm install --frozen-lockfile && pnpm run build` and start command `npm start`. Set `NODE_VERSION` to `24.11.1`, `PNPM_VERSION` to `12.21.0`, and configure `DATABASE_URL` as a secret environment variable in Render. Run the schema SQL against the Neon database before accepting submissions.
 
-This initial setup does not include a lockfile: the development environment's package mirror produces private download URLs. Generate and commit a lockfile using the public npm registry when it is accessible, then switch the Render build command to `npm ci && npm run build` for reproducible installs.
+The lockfile does not pin tarball URLs to a private mirror; pnpm uses its configured registry (the public npm registry by default). When updating dependencies, use the public npm registry to avoid introducing private mirror URLs that Render cannot access.
 
 Submissions are **stored only**; they do not send email or notifications. View inquiries in Neon using its SQL editor, for example `SELECT id, name, email, message, created_at FROM inquiries ORDER BY created_at DESC;`. Restrict access to the database. Establish a privacy notice and a retention/deletion policy before collecting real personal information.
 

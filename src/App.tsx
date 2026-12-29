@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { dishes, featuredImage, services, type Category, type Dish } from '@/data/portfolio'
 import './App.css'
 
-const filters = ['All', 'Antipasti', 'Pasta', 'Secondi'] as const
+const filters = ['All', 'Antipasti', 'Pasta', 'Secondi', 'American'] as const
 type Filter = 'All' | Category
 
 function DishPhoto({ dish }: { dish: Dish }) {
@@ -109,7 +109,7 @@ function App() {
             <div className="hero-copy">
               <p className="eyebrow"><span className="eyebrow-line" /> ITALIAN AT HEART</p>
               <h1>Italian flavors.<br /><em>Made to share.</em><br />Made with heart<span className="period">.</span></h1>
-              <p className="hero-description">Italian-inspired cooking, seasonal ingredients, and a place at the table for everyone. Benvenuti.</p>
+              <p className="hero-description">Italian-inspired cooking and American favorites, made with seasonal ingredients and meant to bring everyone to the table. Benvenuti.</p>
               <div className="hero-actions"><Button asChild className="primary-button"><a href="#creations">Explore the creations <ArrowRight aria-hidden="true" /></a></Button><a className="text-link" href="#about">A little about me <ArrowDown size={16} aria-hidden="true" /></a></div>
               <div className="hero-footnote"><span className="mini-star">✳</span><span>FRESH, SEASONAL<br /><strong>ALWAYS MEANT TO SHARE</strong></span></div>
             </div>
@@ -126,14 +126,14 @@ function App() {
           <div className="section-label"><span>01 / THE STORY</span><Leaf size={17} aria-hidden="true" /></div>
           <div className="intro-content">
             <div><p className="eyebrow">BENVENUTI A TAVOLA</p><h2>A little Italy,<br /><em>around the table.</em></h2></div>
-            <div className="intro-text"><p>Chef Rips brings Italian-inspired cooking to the table: fresh ingredients, generous hospitality, and a modern touch for every gathering.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+            <div className="intro-text"><p>Chef Rips brings Italian-inspired cooking to the table, along with American favorites like steak, chicken, and pork chops. Expect fresh ingredients and generous hospitality for every gathering.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div>
           </div>
         </section>
 
         <section className="creations-section" id="creations">
           <div className="section-wrap">
             <div className="section-label"><span>02 / THE PORTFOLIO</span><span>MADE TO BE ENJOYED</span></div>
-            <div className="section-heading"><div><p className="eyebrow">DALLA CUCINA</p><h2>A few <em>favorites.</em></h2><p className="section-description">A preview of the Italian-inspired cooking to come. The dishes and photos below are examples.</p></div><div className="filters" aria-label="Filter dishes by category">{filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={filter === item ? 'active' : ''}>{item}</button>)}</div></div>
+            <div className="section-heading"><div><p className="eyebrow">DALLA CUCINA</p><h2>A few <em>favorites.</em></h2><p className="section-description">A preview of Italian-inspired dishes and American favorites. The dishes and photos below are examples.</p></div><div className="filters" aria-label="Filter dishes by category">{filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={filter === item ? 'active' : ''}>{item}</button>)}</div></div>
             <p className="sample-note">SAMPLE MENU · Replace these examples with your own dishes and photos.</p>
             <div className="dish-grid">{visibleDishes.map(dish => <DishCard key={dish.id} dish={dish} index={dishes.indexOf(dish)} />)}</div>
           </div>
@@ -142,7 +142,7 @@ function App() {
         <section className="services-section section-wrap" id="services">
           <div className="section-label"><span>03 / WORK TOGETHER</span><span>LET'S MAKE IT SPECIAL</span></div>
           <div className="services-layout">
-            <div><p className="eyebrow">A TAVOLA, INSIEME</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Italian-inspired menus for long lunches, lively celebrations, and evenings around the table.</p><a className="underlined-link" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+            <div><p className="eyebrow">A TAVOLA, INSIEME</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Italian-inspired menus and American favorites for long lunches, lively celebrations, and evenings around the table.</p><a className="underlined-link" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></a></div>
             <div><p className="sample-note">EXAMPLE SERVICES · Update these to reflect your offerings.</p>{services.map(service => <div className="service-row" key={service.number}><span>{service.number}</span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowUpRight size={18} aria-hidden="true" /></div>)}</div>
           </div>
         </section>
@@ -150,7 +150,7 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="section-wrap">
             <div className="section-label"><span>04 / SAY HELLO</span><span>YOUR SEAT IS WAITING</span></div>
-            <div className="contact-layout"><div><p className="eyebrow">PARLIAMONE</p><h2>Have something<br /><em>in mind?</em></h2><p>Planning a celebration or craving an Italian-inspired dinner? Tell me what you're dreaming up, and let's bring everyone to the table.</p><div className="contact-signoff"><span className="mini-star">✳</span> EVERY GOOD MEAL STARTS WITH A CONVERSATION.</div></div><ContactForm /></div>
+            <div className="contact-layout"><div><p className="eyebrow">PARLIAMONE</p><h2>Have something<br /><em>in mind?</em></h2><p>Planning a celebration or craving Italian or American favorites? Tell me what you're dreaming up, and let's bring everyone to the table.</p><div className="contact-signoff"><span className="mini-star">✳</span> EVERY GOOD MEAL STARTS WITH A CONVERSATION.</div></div><ContactForm /></div>
           </div>
         </section>
       </main>

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import { createApp, type Inquiry } from './app.ts'
 
@@ -44,4 +47,26 @@ test('reports unavailable or failed storage rather than claiming success', async
   await withServer(async () => { throw new Error('Database unavailable') }, async url => {
     assert.equal((await submit(url, body)).status, 500)
   })
+})
+
+test('serves the app for browser routes without masking API or missing asset errors', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'chef-rips-static-'))
+  await writeFile(join(directory, 'index.html'), '<html>app</html>')
+  const server = createApp(null, directory).listen(0, '127.0.0.1')
+  try {
+    await once(server, 'listening')
+    const address = server.address()
+    assert.ok(address && typeof address !== 'string')
+    const url = `http://127.0.0.1:${address.port}`
+
+    const page = await fetch(`${url}/future/page`, { headers: { Accept: 'text/html' } })
+    assert.equal(page.status, 200)
+    assert.equal(await page.text(), '<html>app</html>')
+    assert.equal((await fetch(`${url}/api/missing`, { headers: { Accept: 'text/html' } })).status, 404)
+    assert.equal((await fetch(`${url}/missing.js`, { headers: { Accept: 'text/html' } })).status, 404)
+    assert.equal((await fetch(`${url}/future/page`, { headers: { Accept: 'application/json' } })).status, 404)
+  } finally {
+    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+    await rm(directory, { recursive: true, force: true })
+  }
 })

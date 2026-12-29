@@ -1,11 +1,11 @@
 import express from 'express'
 import { rateLimit } from 'express-rate-limit'
-import { resolve } from 'node:path'
+import { extname, resolve } from 'node:path'
 
 export type Inquiry = { name: string; email: string; message: string }
 type StoreInquiry = (inquiry: Inquiry) => Promise<void>
 
-export function createApp(storeInquiry: StoreInquiry | null) {
+export function createApp(storeInquiry: StoreInquiry | null, staticDirectory = resolve('dist')) {
   const app = express()
   // Render runs the application behind one reverse proxy.
   if (process.env.RENDER === 'true') app.set('trust proxy', 1)
@@ -46,6 +46,13 @@ export function createApp(storeInquiry: StoreInquiry | null) {
     }
   })
 
-  app.use(express.static(resolve('dist')))
+  app.use(express.static(staticDirectory))
+  app.get(/.*/, (req, res, next) => {
+    if (req.path === '/api' || req.path.startsWith('/api/') || extname(req.path) || !req.accepts('html')) {
+      next()
+      return
+    }
+    res.sendFile(resolve(staticDirectory, 'index.html'))
+  })
   return app
 }
