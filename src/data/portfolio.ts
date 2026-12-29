@@ -57,11 +57,11 @@ export const dishes: Dish[] = [
   },
   {
     id: "american-1",
-    title: "Grilled steak",
+    title: "Pan seared steak",
     region: "American",
     type: "Beef",
     description:
-      "A grilled steak served with fondant potatoes and seasonal sides.",
+      "A pan seared steak served with fondant potatoes and seasonal sides.",
     image: "/grilled-steak.jpg",
   },
   {
