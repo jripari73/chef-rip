@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react'
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { ArrowUpRight, ChevronDown, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { dishes, filterDishes, type Dish, type FoodType, type Region } from '@/data/portfolio'
 
@@ -20,8 +20,43 @@ function DishPhoto({ dish }: { dish: Dish }) {
 }
 
 function DishCard({ dish, index }: { dish: Dish; index: number }) {
+  const [zoom, setZoom] = useState(1)
+  const [dragging, setDragging] = useState(false)
+  const photoRef = useRef<HTMLDivElement>(null)
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; left: number; top: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const photo = photoRef.current
+    if (photo) {
+      photo.scrollLeft = (photo.scrollWidth - photo.clientWidth) / 2
+      photo.scrollTop = (photo.scrollHeight - photo.clientHeight) / 2
+    }
+  }, [zoom])
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (zoom === 1 || event.pointerType === 'touch' || event.button !== 0) return
+    const photo = event.currentTarget
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, left: photo.scrollLeft, top: photo.scrollTop }
+    photo.setPointerCapture(event.pointerId)
+    setDragging(true)
+    event.preventDefault()
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    event.currentTarget.scrollLeft = drag.left - (event.clientX - drag.x)
+    event.currentTarget.scrollTop = drag.top - (event.clientY - drag.y)
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    if (dragRef.current?.pointerId !== event.pointerId) return
+    dragRef.current = null
+    setDragging(false)
+  }
+
   return (
-    <Dialog>
+    <Dialog onOpenChange={open => { if (!open) { setZoom(1); setDragging(false); dragRef.current = null } }}>
       <DialogTrigger asChild>
         <button className="dish-card group" type="button" aria-label={`View ${dish.title}`}>
           <div className="dish-photo">
@@ -42,7 +77,37 @@ function DishCard({ dish, index }: { dish: Dish; index: number }) {
             </button>
           </DialogClose>
         </div>
-        <div className="dialog-photo"><DishPhoto dish={dish} /></div>
+        <div
+          className="dialog-photo"
+          ref={photoRef}
+          tabIndex={zoom > 1 ? 0 : undefined}
+          role={zoom > 1 ? 'region' : undefined}
+          aria-label={zoom > 1 ? 'Zoomed photo, use arrow keys to move around' : undefined}
+          data-zoomed={zoom > 1}
+          data-dragging={dragging}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onLostPointerCapture={endDrag}
+          onDragStart={event => event.preventDefault()}
+        >
+          <div className="dialog-photo-scale" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
+            <DishPhoto dish={dish} />
+          </div>
+        </div>
+        {dish.image && (
+          <div className="dish-zoom-controls" role="group" aria-label="Photo zoom">
+            <button type="button" onClick={() => setZoom(value => Math.max(1, value - 0.5))} disabled={zoom === 1} aria-label="Zoom out">
+              <ZoomOut size={18} aria-hidden="true" />
+            </button>
+            <span aria-live="polite">{zoom * 100}%</span>
+            <button type="button" onClick={() => setZoom(value => Math.min(2, value + 0.5))} disabled={zoom === 2} aria-label="Zoom in">
+              <ZoomIn size={18} aria-hidden="true" />
+            </button>
+            {zoom > 1 && <span className="dish-zoom-hint">Drag, scroll or swipe to move</span>}
+          </div>
+        )}
         <div className="dish-dialog-details">
           <p className="eyebrow">{dish.region} · {dish.type}</p>
           <DialogTitle className="font-display text-3xl">{dish.title}</DialogTitle>
