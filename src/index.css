@@ -3,27 +3,27 @@
 @theme inline {
   --font-sans: "DM Sans", sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --color-background: #f7f5ef;
-  --color-foreground: #20271f;
-  --color-primary: #364733;
+  --color-background: #f8f5ef;
+  --color-foreground: #282720;
+  --color-primary: #394a39;
   --color-primary-foreground: #fff;
-  --color-secondary: #edece3;
-  --color-secondary-foreground: #20271f;
-  --color-muted: #edece3;
-  --color-muted-foreground: #5d675b;
-  --color-accent: #e4e9dc;
-  --color-accent-foreground: #20271f;
+  --color-secondary: #eee9df;
+  --color-secondary-foreground: #282720;
+  --color-muted: #eee9df;
+  --color-muted-foreground: #625f55;
+  --color-accent: #e9e2d6;
+  --color-accent-foreground: #282720;
   --color-destructive: #a52929;
-  --color-border: #d3d8cc;
-  --color-input: #c8cfc0;
-  --color-ring: #496542;
+  --color-border: #e3dbce;
+  --color-input: #d8d0c2;
+  --color-ring: #a94a3b;
 }
 
 @layer base {
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; min-width: 320px; background: #f7f5ef; color: #20271f; font-family: "DM Sans", sans-serif; }
+  body { margin: 0; min-width: 320px; background: #f8f5ef; color: #282720; font-family: "DM Sans", sans-serif; }
   button, input, textarea { font: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 3px solid #67845e; outline-offset: 3px; }
+  :focus-visible { outline: 3px solid #a94a3b; outline-offset: 3px; }
 }

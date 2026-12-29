@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { dishes, featuredImage, services, type Category, type Dish } from '@/data/portfolio'
 import './App.css'
 
-const filters = ['All', 'Appetizers', 'Mains'] as const
+const filters = ['All', 'Antipasti', 'Pasta', 'Secondi'] as const
 type Filter = 'All' | Category
 
 function DishPhoto({ dish }: { dish: Dish }) {
@@ -95,7 +95,7 @@ function App() {
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#top" aria-label="Chef Rips home"><span className="brand-mark">cr<span>.</span></span><span className="brand-name">CHEF RIPS<small>FOOD WITH FEELING</small></span></a>
+          <a className="brand" href="#top" aria-label="Chef Rips home"><span className="brand-mark">cr<span>.</span></span><span className="brand-name">CHEF RIPS<small>ITALIAN-INSPIRED COOKING</small></span></a>
           <nav aria-label="Main navigation">
             <a href="#about">About</a><a href="#creations">Creations</a><a href="#services">Services</a>
           </nav>
@@ -107,34 +107,34 @@ function App() {
         <section className="hero" id="top">
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="eyebrow-line" /> A SEAT AT MY TABLE</p>
-              <h1>Good food.<br /><em>Good company.</em><br />Great moments<span className="period">.</span></h1>
-              <p className="hero-description">A love for creating memorable meals, one plate at a time. Welcome to the table.</p>
+              <p className="eyebrow"><span className="eyebrow-line" /> ITALIAN AT HEART</p>
+              <h1>Italian flavors.<br /><em>Made to share.</em><br />Made with heart<span className="period">.</span></h1>
+              <p className="hero-description">Italian-inspired cooking, seasonal ingredients, and a place at the table for everyone. Benvenuti.</p>
               <div className="hero-actions"><Button asChild className="primary-button"><a href="#creations">Explore the creations <ArrowRight aria-hidden="true" /></a></Button><a className="text-link" href="#about">A little about me <ArrowDown size={16} aria-hidden="true" /></a></div>
-              <div className="hero-footnote"><span className="mini-star">✳</span><span>MADE WITH PASSION<br /><strong>SHARED WITH YOU</strong></span></div>
+              <div className="hero-footnote"><span className="mini-star">✳</span><span>FRESH, SEASONAL<br /><strong>ALWAYS MEANT TO SHARE</strong></span></div>
             </div>
             <div className="hero-art">
               <div className="hero-art-inner">{featuredImage ? <img src={featuredImage} alt="A featured Chef Rips creation" className="hero-featured-image" /> : <div className="hero-plate" aria-label="Placeholder for a featured food photograph"><ChefHat size={42} strokeWidth={0.8} aria-hidden="true" /><span>YOUR FEATURED<br />PHOTO HERE</span></div>}</div>
-              <div className="hero-badge"><Sparkles size={16} aria-hidden="true" /><span>MADE TO BE<br /><strong>SHARED</strong></span></div>
-              <span className="hero-art-caption">A LITTLE TASTE OF WHAT'S TO COME &nbsp; / &nbsp; 01</span>
+              <div className="hero-badge"><Sparkles size={16} aria-hidden="true" /><span>UN PO' DI<br /><strong>ITALIA</strong></span></div>
+              <span className="hero-art-caption">A TASTE OF ITALY, MADE FOR YOUR TABLE &nbsp; / &nbsp; 01</span>
             </div>
           </div>
-          <div className="hero-bottom"><span>THOUGHTFUL FOOD. GOOD PEOPLE.</span><a href="#creations">SCROLL TO EXPLORE <ArrowDown size={14} aria-hidden="true" /></a></div>
+          <div className="hero-bottom"><span>GOOD FOOD. BELLA COMPAGNIA.</span><a href="#creations">SCROLL TO EXPLORE <ArrowDown size={14} aria-hidden="true" /></a></div>
         </section>
 
         <section className="intro-section section-wrap" id="about">
           <div className="section-label"><span>01 / THE STORY</span><Leaf size={17} aria-hidden="true" /></div>
           <div className="intro-content">
-            <div><p className="eyebrow">WELCOME IN</p><h2>Food is better when<br /><em>it's shared.</em></h2></div>
-            <div className="intro-text"><p>Welcome to Chef Rips, a space for the dishes, ideas, and shared moments that make cooking special.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+            <div><p className="eyebrow">BENVENUTI A TAVOLA</p><h2>A little Italy,<br /><em>around the table.</em></h2></div>
+            <div className="intro-text"><p>Chef Rips brings Italian-inspired cooking to the table: fresh ingredients, generous hospitality, and a modern touch for every gathering.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div>
           </div>
         </section>
 
         <section className="creations-section" id="creations">
           <div className="section-wrap">
             <div className="section-label"><span>02 / THE PORTFOLIO</span><span>MADE TO BE ENJOYED</span></div>
-            <div className="section-heading"><div><p className="eyebrow">FROM THE KITCHEN</p><h2>A few <em>creations.</em></h2><p className="section-description">A little inspiration from the kitchen. Real dishes and photos are coming soon.</p></div><div className="filters" aria-label="Filter dishes by category">{filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={filter === item ? 'active' : ''}>{item}</button>)}</div></div>
-            <p className="sample-note">SAMPLE CONTENT · Replace these placeholders with your own dishes and photos.</p>
+            <div className="section-heading"><div><p className="eyebrow">DALLA CUCINA</p><h2>A few <em>favorites.</em></h2><p className="section-description">A preview of the Italian-inspired cooking to come. The dishes and photos below are examples.</p></div><div className="filters" aria-label="Filter dishes by category">{filters.map(item => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={filter === item ? 'active' : ''}>{item}</button>)}</div></div>
+            <p className="sample-note">SAMPLE MENU · Replace these examples with your own dishes and photos.</p>
             <div className="dish-grid">{visibleDishes.map(dish => <DishCard key={dish.id} dish={dish} index={dishes.indexOf(dish)} />)}</div>
           </div>
         </section>
@@ -142,7 +142,7 @@ function App() {
         <section className="services-section section-wrap" id="services">
           <div className="section-label"><span>03 / WORK TOGETHER</span><span>LET'S MAKE IT SPECIAL</span></div>
           <div className="services-layout">
-            <div><p className="eyebrow">GOOD FOOD, GOOD TIMES</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Have an occasion in mind? Let's create something memorable together.</p><a className="underlined-link" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+            <div><p className="eyebrow">A TAVOLA, INSIEME</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Italian-inspired menus for long lunches, lively celebrations, and evenings around the table.</p><a className="underlined-link" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></a></div>
             <div><p className="sample-note">EXAMPLE SERVICES · Update these to reflect your offerings.</p>{services.map(service => <div className="service-row" key={service.number}><span>{service.number}</span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowUpRight size={18} aria-hidden="true" /></div>)}</div>
           </div>
         </section>
@@ -150,11 +150,11 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="section-wrap">
             <div className="section-label"><span>04 / SAY HELLO</span><span>YOUR SEAT IS WAITING</span></div>
-            <div className="contact-layout"><div><p className="eyebrow">LET'S MAKE SOMETHING GOOD</p><h2>Have something<br /><em>in mind?</em></h2><p>Whether it's a special gathering or an idea you've been dreaming up, I'd love to hear about it.</p><div className="contact-signoff"><span className="mini-star">✳</span> GOOD FOOD STARTS WITH A CONVERSATION.</div></div><ContactForm /></div>
+            <div className="contact-layout"><div><p className="eyebrow">PARLIAMONE</p><h2>Have something<br /><em>in mind?</em></h2><p>Planning a celebration or craving an Italian-inspired dinner? Tell me what you're dreaming up, and let's bring everyone to the table.</p><div className="contact-signoff"><span className="mini-star">✳</span> EVERY GOOD MEAL STARTS WITH A CONVERSATION.</div></div><ContactForm /></div>
           </div>
         </section>
       </main>
-      <footer><div className="section-wrap footer-inner"><a className="footer-brand" href="#top">chef rips<span>.</span></a><p>FOOD WITH FEELING. MADE TO SHARE.</p><a href="#top">BACK TO TOP ↑</a></div></footer>
+      <footer><div className="section-wrap footer-inner"><a className="footer-brand" href="#top">chef rips<span>.</span></a><p>ITALIAN-INSPIRED. MADE TO SHARE.</p><a href="#top">BACK TO TOP ↑</a></div></footer>
     </>
   )
 }
