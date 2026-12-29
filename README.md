@@ -24,6 +24,7 @@ Routes are defined in [`src/router.tsx`](src/router.tsx) using TanStack Router. 
 - Portfolio photos use a circular, feathered style. Dishes without an image use the placeholder in `public/photo-coming-soon.svg`.
 - The ingredients page uses credited stock photos in `public/ingredient-photos/`. If you replace them, update the photo credits in [`src/Ingredients.tsx`](src/Ingredients.tsx).
 - Replace the example services and sample notices in [`src/Home.tsx`](src/Home.tsx) and [`src/Portfolio.tsx`](src/Portfolio.tsx). Add your actual contact details when ready.
+- Replace the sample About page copy in [`src/About.tsx`](src/About.tsx) with your own story.
 - Do not add testimonials until you have permission to publish real ones.
 
 ## Deploy on Render

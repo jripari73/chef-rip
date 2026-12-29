@@ -58,7 +58,7 @@ export function Home() {
               <p className="eyebrow"><span className="eyebrow-line" /> ITALIAN AT HEART</p>
               <h1>Italian flavors.<br /><em>Made to share.</em><br />Made with heart<span className="period">.</span></h1>
               <p className="hero-description">Italian-inspired cooking and American favorites, made with seasonal ingredients and meant to bring everyone to the table. Benvenuti.</p>
-              <div className="hero-actions"><Button asChild className="primary-button"><Link to="/portfolio">Explore the creations <ArrowRight aria-hidden="true" /></Link></Button><a className="text-link" href="#about">A little about me <ArrowDown size={16} aria-hidden="true" /></a></div>
+              <div className="hero-actions"><Button asChild className="primary-button"><Link to="/portfolio">Explore the creations <ArrowRight aria-hidden="true" /></Link></Button><Link className="text-link" to="/about">A little about me <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
               <div className="hero-footnote"><span className="mini-star">✳</span><span>FRESH, SEASONAL<br /><strong>ALWAYS MEANT TO SHARE</strong></span></div>
             </div>
             <div className="hero-art">
@@ -74,7 +74,7 @@ export function Home() {
           <div className="section-label"><span>01 / THE STORY</span><Leaf size={17} aria-hidden="true" /></div>
           <div className="intro-content">
             <div><p className="eyebrow">BENVENUTI A TAVOLA</p><h2>A little Italy,<br /><em>around the table.</em></h2></div>
-            <div className="intro-text"><p>Chef Rips brings Italian-inspired cooking to the table, along with American favorites like steak, chicken, and pork chops. Expect fresh ingredients and generous hospitality for every gathering.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><div className="intro-links"><Link className="underlined-link" to="/ingredients">Our fresh ingredients <ArrowUpRight size={16} aria-hidden="true" /></Link><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
+            <div className="intro-text"><p>Chef Rips brings Italian-inspired cooking to the table, along with American favorites like steak, chicken, and pork chops. Expect fresh ingredients and generous hospitality for every gathering.</p><p className="muted">A personal story is coming soon. This is just the beginning.</p><div className="intro-links"><Link className="underlined-link" to="/about">More about Chef Rips <ArrowUpRight size={16} aria-hidden="true" /></Link><Link className="underlined-link" to="/ingredients">Our fresh ingredients <ArrowUpRight size={16} aria-hidden="true" /></Link><a className="underlined-link" href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
           </div>
         </section>
 
@@ -91,8 +91,11 @@ export function Home() {
         <section className="services-section section-wrap" id="services">
           <div className="section-label"><span>03 / WORK TOGETHER</span><span>LET'S MAKE IT SPECIAL</span></div>
           <div className="services-layout">
-            <div><p className="eyebrow">A TAVOLA, INSIEME</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Italian-inspired menus and American favorites for long lunches, lively celebrations, and evenings around the table.</p><a className="underlined-link" href="#contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></a></div>
-            <div><p className="sample-note">EXAMPLE SERVICES · Update these to reflect your offerings.</p>{services.map(service => <div className="service-row" key={service.number}><span>{service.number}</span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowUpRight size={18} aria-hidden="true" /></div>)}</div>
+            <div><p className="eyebrow">A TAVOLA, INSIEME</p><h2>Something worth<br /><em>gathering for.</em></h2><p className="section-description">Italian-inspired menus and American favorites for long lunches, lively celebrations, and evenings around the table.</p><Link className="underlined-link" to="/services">Explore services <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+            <div className="services-summary" aria-label="Services summary">
+              {services.map(service => <div className="service-summary-row" key={service.number}><span>{service.number}</span><div><h3>{service.title}</h3><p>{service.description}</p></div></div>)}
+              <Link className="underlined-link" to="/services">View all services <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
           </div>
         </section>
 

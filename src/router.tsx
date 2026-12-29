@@ -1,7 +1,9 @@
 import { createRootRoute, createRoute, createRouter, Link } from '@tanstack/react-router'
+import { About } from './About'
 import { Home } from './Home'
 import { Ingredients } from './Ingredients'
 import { Portfolio } from './Portfolio'
+import { Services } from './Services'
 import { SiteLayout } from './components/SiteLayout'
 
 const rootRoute = createRootRoute({
@@ -21,6 +23,12 @@ const homeRoute = createRoute({
   component: Home,
 })
 
+const aboutRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/about',
+  component: About,
+})
+
 const ingredientsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/ingredients',
@@ -33,8 +41,14 @@ const portfolioRoute = createRoute({
   component: Portfolio,
 })
 
+const servicesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/services',
+  component: Services,
+})
+
 export const router = createRouter({
-  routeTree: rootRoute.addChildren([homeRoute, ingredientsRoute, portfolioRoute]),
+  routeTree: rootRoute.addChildren([homeRoute, aboutRoute, ingredientsRoute, portfolioRoute, servicesRoute]),
 })
 
 declare module '@tanstack/react-router' {

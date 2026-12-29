@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { ArrowUpRight, ChevronDown, X } from 'lucide-react'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { dishes, filterDishes, type Dish, type FoodType, type Region } from '@/data/portfolio'
 
 const regions = [...new Set(dishes.map(dish => dish.region))]
@@ -33,10 +33,21 @@ function DishCard({ dish, index }: { dish: Dish; index: number }) {
           <p>{dish.description}</p>
         </button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="dish-dialog max-h-[90vh] overflow-y-auto sm:max-w-xl" showCloseButton={false}>
+        <div className="dish-dialog-header">
+          <span className="eyebrow">DALLA CUCINA</span>
+          <DialogClose asChild>
+            <button type="button" className="dish-dialog-close" aria-label="Close">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </DialogClose>
+        </div>
         <div className="dialog-photo"><DishPhoto dish={dish} /></div>
-        <DialogTitle className="font-display text-3xl">{dish.title}</DialogTitle>
-        <DialogDescription>{dish.region} · {dish.type} · {dish.description}</DialogDescription>
+        <div className="dish-dialog-details">
+          <p className="eyebrow">{dish.region} · {dish.type}</p>
+          <DialogTitle className="font-display text-3xl">{dish.title}</DialogTitle>
+          <DialogDescription>{dish.description}</DialogDescription>
+        </div>
       </DialogContent>
     </Dialog>
   )
@@ -57,7 +68,7 @@ export function Portfolio() {
       <section className="portfolio-page">
         <div className="section-wrap">
           <p className="eyebrow"><span className="eyebrow-line" /> DALLA CUCINA</p>
-          <h1>Made with heart.<br /><em>Meant to be shared.</em></h1>
+          <h1>Made with heart. <em>Meant to be shared.</em></h1>
           <p className="section-description">Explore Italian-inspired dishes and American favorites, all made with fresh ingredients.</p>
           <p className="sample-note">SAMPLE MENU · Replace these examples with your own dishes and photos.</p>
           <div className="portfolio-filters">
