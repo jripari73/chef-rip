@@ -95,19 +95,47 @@ export function filterDishes(
 export const services = [
   {
     number: "01",
-    title: "Italian private dining",
-    description: "A relaxed, Italian-inspired meal made for your table.",
+    title: "Italian cuisine at home",
+    description:
+      "A thoughtfully prepared Italian-inspired menu, served in the comfort of your home.",
   },
   {
     number: "02",
-    title: "Family-style celebrations",
+    title: "American favorites",
     description:
-      "Generous dishes and warm hospitality for the moments that matter.",
+      "Classic steak, chicken, and pork dishes, prepared fresh for an evening around the table.",
+  },
+];
+
+export const sampleMenus = [
+  {
+    number: "01",
+    cuisine: "Italian",
+    title: "The Tuscan table",
+    items: [
+      "Burrata, heirloom tomato & basil",
+      "Pappardelle with slow-braised ragù",
+      "Olive oil cake & macerated berries",
+    ],
+  },
+  {
+    number: "02",
+    cuisine: "Italian",
+    title: "An evening on the Amalfi Coast",
+    items: [
+      "Citrus & shaved fennel salad",
+      "Lemon ricotta ravioli with brown butter",
+      "Limoncello tiramisù",
+    ],
   },
   {
     number: "03",
-    title: "American favorites",
-    description:
-      "Classic favorites like steak, chicken, and pork chops for your table.",
+    cuisine: "American",
+    title: "The American supper",
+    items: [
+      "Little gem salad with herb buttermilk dressing",
+      "Rosemary-grilled steak, fondant potatoes & seasonal vegetables",
+      "Warm apple tart with vanilla cream",
+    ],
   },
 ];

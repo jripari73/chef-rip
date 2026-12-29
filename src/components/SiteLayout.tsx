@@ -44,9 +44,9 @@ export function SiteLayout() {
             ))}
           </nav>
           <Button asChild variant="outline" className="header-contact">
-            <a href="/#contact">
+            <Link to="/contact">
               Let's connect <ArrowUpRight aria-hidden="true" />
-            </a>
+            </Link>
           </Button>
           <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
             <Dialog.Trigger asChild>
@@ -72,7 +72,7 @@ export function SiteLayout() {
                     </Dialog.Close>
                   ))}
                   <Dialog.Close asChild>
-                    <a href="/#contact">Let's connect <ArrowUpRight size={18} aria-hidden="true" /></a>
+                    <Link to="/contact">Let's connect <ArrowUpRight size={18} aria-hidden="true" /></Link>
                   </Dialog.Close>
                 </nav>
               </Dialog.Content>
