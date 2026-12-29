@@ -1316,6 +1316,9 @@ h2 {
 .contact-page .contact-section {
   flex: 1;
 }
+.contact-page h1 {
+  font-size: clamp(42px, 4.2vw, 58px);
+}
 .contact-layout {
   grid-template-columns: 0.8fr 1.2fr;
   gap: 12%;
@@ -1567,6 +1570,10 @@ footer {
   .contact-form {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+  .contact-form .field input,
+  .contact-form .field textarea {
+    font-size: 16px;
   }
   .footer-inner {
     flex-wrap: wrap;

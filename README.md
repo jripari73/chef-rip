@@ -16,6 +16,7 @@ pnpm run dev
 Open the address printed by Vite. Its development server proxies `/api` requests to the API on port 3001. Without `DATABASE_URL`, the site still runs, but inquiry submissions return an explicit error. The API also reports failures when the database or table is unavailable.
 
 Routes are defined in [`src/router.tsx`](src/router.tsx) using TanStack Router. Add future pages to its route tree; the server serves the application for browser routes without intercepting API requests or missing assets.
+The home page and `/contact` share the inquiry form in [`src/components/ContactForm.tsx`](src/components/ContactForm.tsx).
 
 ## Customize
 
