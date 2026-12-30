@@ -238,6 +238,7 @@ export function Portfolio() {
             Explore Italian-inspired dishes and American favorites, all made
             with fresh ingredients.
           </p>
+          <h2 className="portfolio-gallery-title">From the kitchen</h2>
           <div className="portfolio-filters">
             <div className="portfolio-filter">
               <label htmlFor="portfolio-region">Region / cuisine</label>

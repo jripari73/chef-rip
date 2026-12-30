@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,6 +14,10 @@ import {
   featuredImageAlt,
   services,
 } from "@/data/portfolio";
+
+const ItalyMap = lazy(() =>
+  import("@/components/ItalyMap").then((module) => ({ default: module.ItalyMap })),
+);
 
 export function Home() {
   return (
@@ -160,6 +165,12 @@ export function Home() {
             </div>
           </div>
         </section>
+
+        <div className="section-wrap">
+          <Suspense fallback={<p>Loading Italy map...</p>}>
+            <ItalyMap />
+          </Suspense>
+        </div>
 
         <section className="services-section section-wrap" id="services">
           <div className="services-panel">
